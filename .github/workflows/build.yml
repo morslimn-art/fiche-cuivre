@@ -10,8 +10,23 @@ jobs:
       - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.7 }
-      - run: gradle assembleDebug
+      - name: Preparer le projet
+        working-directory: FicheCuivre
+        run: |
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "FicheCuivre"
+          include ':app'
+          EOF
+          cat > build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' apply false }
+          EOF
+          echo "android.useAndroidX=true" > gradle.properties
+      - name: Compiler
+        working-directory: FicheCuivre
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: FicheCuivre-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: FicheCuivre/app/build/outputs/apk/debug/app-debug.apk
