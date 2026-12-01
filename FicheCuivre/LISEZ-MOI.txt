@@ -1,0 +1,19 @@
+FICHE COÛT FIL EN CUIVRE - application Android
+
+OPTION A - Android Studio (PC)
+1. Installer Android Studio, puis File > Open > choisir ce dossier "FicheCuivre".
+2. Attendre la synchronisation Gradle.
+3. Build > Build Bundle(s) / APK(s) > Build APK(s).
+4. L'APK est dans app/build/outputs/apk/debug/app-debug.apk
+
+OPTION B - Sans rien installer (GitHub)
+1. Créer un dépôt GitHub et y envoyer tout le contenu de ce dossier.
+2. Onglet Actions > "Build APK" > attendre ~3 min.
+3. Télécharger l'artefact "FicheCuivre-apk" (contient app-debug.apk).
+
+INSTALLATION SUR LE TÉLÉPHONE
+Copier app-debug.apk sur le téléphone, l'ouvrir, autoriser "sources inconnues".
+
+Notes : les calculs fonctionnent hors ligne ; les saisies sont mémorisées ;
+le bouton "Imprimer" ouvre l'impression Android (choisir "Enregistrer au format PDF").
+Pour modifier les calculs : éditer app/src/main/assets/index.html
